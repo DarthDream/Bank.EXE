@@ -3,11 +3,16 @@ class Payment:
         self.account = account
 
     def makePayment(self, amount):
-        if self.account.balance >= amount:
-            self.account.withdraw(amount)
-            print("Payment successful!")
-        else:
+        if not self.account.validateAmount(amount):
+            print("Invalid amount!")
+            return
+
+        if amount > self.account.balance:
             print("Insufficient balance!")
+            return
+
+        self.account.withdraw(amount)
+        print("Payment successful!")
 
     def showPaymentInfo(self):
         print(f"Owner: {self.account.owner}")

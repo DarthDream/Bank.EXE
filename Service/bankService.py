@@ -1,20 +1,28 @@
 from Models.bankAccount import BankAccount
+from Payment.payment import Payment
+
 
 class BankService:
     def __init__(self):
         self.accounts = []
 
     def createAccount(self, owner, accountNumber, balance=0):
+        if self.searchAccount(accountNumber, False):
+            print("Account already exists!")
+            return
+
         account = BankAccount(owner, accountNumber, balance)
         self.accounts.append(account)
         print("Account created successfully!")
 
-    def searchAccount(self, accountNumber):
+    def searchAccount(self, accountNumber, showMessage=True):
         for account in self.accounts:
             if account.accountNumber == accountNumber:
                 return account
 
-        print("Account not found!")
+        if showMessage:
+            print("Account not found!")
+
         return None
 
     def showAllAccounts(self):
@@ -35,3 +43,10 @@ class BankService:
             self.accounts.remove(account)
             BankAccount.countOfUsers -= 1
             print("Account deleted successfully!")
+
+    def makePayment(self, accountNumber, amount):
+        account = self.searchAccount(accountNumber)
+
+        if account:
+            payment = Payment(account)
+            payment.makePayment(amount)

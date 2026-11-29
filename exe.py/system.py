@@ -1,3 +1,4 @@
+
 from Service.bankService import BankService
 
 
@@ -12,6 +13,7 @@ def menu():
     6. Withdraw
     7. Show Balance
     8. Show Transactions
+    9. Make Payment
     0. Exit
     """)
 
@@ -68,6 +70,11 @@ def app():
 
             if account:
                 account.showTransactions()
+
+        elif choice == "9":
+            accountNumber = input("Enter account number: ")
+            amount = float(input("Enter payment amount: "))
+            bank.makePayment(accountNumber, amount)
 
         elif choice == "0":
             print("Goodbye!")
