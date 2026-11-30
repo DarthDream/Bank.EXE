@@ -7,6 +7,10 @@ class BankService:
         self.accounts = []
 
     def createAccount(self, owner, accountNumber, balance=0):
+        if balance < 0:
+            print("Invalid balance!")
+            return
+
         if self.searchAccount(accountNumber, False):
             print("Account already exists!")
             return

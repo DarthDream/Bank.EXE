@@ -3,6 +3,10 @@ class BankAccount:
     countOfUsers = 0
 
     def __init__(self, owner, accountNumber, balance=0):
+        if balance < 0:
+            print("Invalid balance!")
+            return
+
         self.owner = owner
         self.accountNumber = accountNumber
         self.balance = balance
@@ -48,4 +52,7 @@ class BankAccount:
 
     @classmethod
     def changeBankName(cls, name):
-        cls.bankName = name
+        if name:
+            cls.bankName = name
+        else:
+            print("Invalid bank name!")

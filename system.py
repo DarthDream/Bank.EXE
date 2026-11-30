@@ -1,21 +1,29 @@
-
 from Service.bankService import BankService
 
 
 def menu():
     print("""
-    ===== BANK SYSTEM =====
-    1. Create Account
-    2. Search Account
-    3. Show All Accounts
-    4. Delete Account
-    5. Deposit
-    6. Withdraw
-    7. Show Balance
-    8. Show Transactions
-    9. Make Payment
-    0. Exit
+    ========= BANK SYSTEM =========
+        1. Create Account
+        2. Search Account
+        3. Show All Accounts
+        4. Delete Account
+        5. Deposit
+        6. Withdraw
+        7. Show Balance
+        8. Show Transactions
+        9. Make Payment
+             0. Exit
     """)
+
+
+def getAmount(message):
+    try:
+        amount = float(input(message))
+        return amount
+    except ValueError:
+        print("Please enter a valid number!")
+        return None
 
 
 def app():
@@ -32,7 +40,12 @@ def app():
 
         elif choice == "2":
             accountNumber = input("Enter account number: ")
-            bank.searchAccount(accountNumber)
+            account = bank.searchAccount(accountNumber)
+
+            if account:
+                print(f"Owner: {account.owner}")
+                print(f"Account Number: {account.accountNumber}")
+                print(f"Balance: {account.balance}")
 
         elif choice == "3":
             bank.showAllAccounts()
@@ -46,16 +59,20 @@ def app():
             account = bank.searchAccount(accountNumber)
 
             if account:
-                amount = float(input("Enter amount: "))
-                account.deposit(amount)
+                amount = getAmount("Enter amount: ")
+
+                if amount is not None:
+                    account.deposit(amount)
 
         elif choice == "6":
             accountNumber = input("Enter account number: ")
             account = bank.searchAccount(accountNumber)
 
             if account:
-                amount = float(input("Enter amount: "))
-                account.withdraw(amount)
+                amount = getAmount("Enter amount: ")
+
+                if amount is not None:
+                    account.withdraw(amount)
 
         elif choice == "7":
             accountNumber = input("Enter account number: ")
@@ -73,8 +90,10 @@ def app():
 
         elif choice == "9":
             accountNumber = input("Enter account number: ")
-            amount = float(input("Enter payment amount: "))
-            bank.makePayment(accountNumber, amount)
+            amount = getAmount("Enter payment amount: ")
+
+            if amount is not None:
+                bank.makePayment(accountNumber, amount)
 
         elif choice == "0":
             print("Goodbye!")
